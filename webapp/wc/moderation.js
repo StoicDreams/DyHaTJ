@@ -41,7 +41,7 @@
             if (token !== t._token) return;
             const frag = document.createDocumentFragment();
             frag.appendChild(webui.create('p', { role: 'status', text: queue.length ? `${queue.length} item${queue.length === 1 ? '' : 's'} to review.` : 'Nothing to review. The queue is empty.' }));
-            queue.forEach(entry => frag.appendChild(t.entry(entry)));
+            queue.forEach(entry => { frag.appendChild(t.entry(entry)); });
             t.replaceChildren(frag);
         },
         entry(entry) {
@@ -61,7 +61,7 @@
             paper.appendChild(webui.create('small', { text: `By ${item.authorName || item.company || 'unknown'}${item.createdAt ? ` · ${d.timeAgo(item.createdAt)}` : ''}${item.hiddenReason === 'reports' ? ' · hidden automatically after reports' : ''}`, class: 'd-block' }));
             if (entry.reports.length) {
                 const list = webui.create('ul');
-                entry.reports.forEach(r => list.appendChild(webui.create('li', { text: `${d.nameOf(d.reportReasons, r.reason)}${r.details ? `: ${r.details}` : ''} (${d.timeAgo(r.createdAt)})` })));
+                entry.reports.forEach(r => { list.appendChild(webui.create('li', { text: `${d.nameOf(d.reportReasons, r.reason)}${r.details ? `: ${r.details}` : ''} (${d.timeAgo(r.createdAt)})` })); });
                 paper.appendChild(list);
             }
             const alert = webui.create('webui-alert', { variant: 'danger' });

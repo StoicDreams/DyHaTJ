@@ -109,12 +109,12 @@
             paper.appendChild(webui.create('h2', { text: 'Preview tools (localhost only)', class: 'mt-0' }));
             paper.appendChild(webui.create('p', { text: 'Data in this preview lives in this browser\'s IndexedDB. Use these to test roles and start over.' }));
             const buttons = webui.create('webui-flex', { gap: '2', wrap: '' });
-            const role = parseInt(webui.getData('session-user-role')) || 0;
+            const role = parseInt(webui.getData('session-user-role'), 10) || 0;
             const isMod = (role & d.ROLES.moderator) === d.ROLES.moderator;
             const mod = webui.create('webui-button', { theme: isMod ? 'warning' : 'info', 'start-icon': 'shield', text: isMod ? 'Remove moderator role' : 'Add moderator role' });
             mod.addEventListener('click', () => {
                 if (!webui.isLocalhost) return;
-                const current = parseInt(webui.getData('session-user-role')) || 0;
+                const current = parseInt(webui.getData('session-user-role'), 10) || 0;
                 if (!(current & d.ROLES.user)) return;
                 webui.setData('session-user-role', current ^ d.ROLES.moderator);
             });

@@ -44,7 +44,7 @@
             const frag = document.createDocumentFragment();
             frag.appendChild(webui.create('h2', { text: 'Your listings' }));
             if (!listings.length) frag.appendChild(webui.create('p', { text: 'You have no listings yet.' }));
-            listings.forEach(l => frag.appendChild(t.listing(l)));
+            listings.forEach(l => { frag.appendChild(t.listing(l)); });
             frag.appendChild(webui.create('h2', { text: 'Post a sponsored listing' }));
             // The same form is kept across refreshes, so a refresh doesn't clear what the employer is typing.
             if (!t._form) t._form = t.form();
@@ -112,7 +112,7 @@
             form.addEventListener('submit', async ev => {
                 ev.preventDefault();
                 const body = { plan: plan.id, attest: attest.checked };
-                Object.keys(f).forEach(k => body[k] = f[k].value);
+                Object.keys(f).forEach(k => { body[k] = f[k].value; });
                 try {
                     await d.api.request('POST', 'employer/listings', body);
                     t._form = null;

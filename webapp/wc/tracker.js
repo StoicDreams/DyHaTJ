@@ -44,7 +44,7 @@
             const counts = d.trackerStatuses.map(s => `${s.name}: ${entries.filter(e => e.status === s.id).length}`).join(' · ');
             frag.appendChild(webui.create('p', { text: entries.length ? counts : 'Nothing saved yet. Use Save to tracker on any job, or add one you found elsewhere below.', role: 'status' }));
             const today = new Date().toISOString().slice(0, 10);
-            entries.forEach(e => frag.appendChild(t.entry(e, today)));
+            entries.forEach(e => { frag.appendChild(t.entry(e, today)); });
             // The same form is kept across refreshes, so a refresh doesn't clear what the visitor is typing.
             if (!t._addForm) t._addForm = t.addForm();
             frag.appendChild(t._addForm);
@@ -110,7 +110,7 @@
                 ev.preventDefault();
                 try {
                     await d.api.request('POST', 'tracker', { title: title.value, company: company.value, location: location.value, url: url.value });
-                    [title, company, location, url].forEach(f => f.value = '');
+                    [title, company, location, url].forEach(f => { f.value = ''; });
                     alert.removeAttribute('show');
                     t.refresh();
                 } catch (ex) { alert.setValue(webui.escapeHtml(d.message(ex))); }

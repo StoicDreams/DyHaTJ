@@ -61,7 +61,7 @@ benefits equal employer`.split(/\s+/));
         const haveSet = new Set(have);
         const pairs = new Set(have.map((w, i) => `${w} ${have[i + 1]}`));
         const found = [], missing = [];
-        keywords(description).forEach(k => ((k.key.includes(' ') ? pairs.has(k.key) : haveSet.has(k.key)) ? found : missing).push(k));
+        keywords(description).forEach(k => { ((k.key.includes(' ') ? pairs.has(k.key) : haveSet.has(k.key)) ? found : missing).push(k); });
         const total = found.length + missing.length;
         return { found, missing, score: total ? Math.round(found.length / total * 100) : 0 };
     }
@@ -97,7 +97,7 @@ benefits equal employer`.split(/\s+/));
                     return;
                 }
                 const row = webui.create('webui-flex', { gap: '2', wrap: '', 'data-list': theme });
-                items.forEach(k => row.appendChild(webui.create('span', { text: k.label, style: `border:1px solid var(--color-${theme});border-radius:var(--corners,4px);padding:0.1em 0.5em` })));
+                items.forEach(k => { row.appendChild(webui.create('span', { text: k.label, style: `border:1px solid var(--color-${theme});border-radius:var(--corners,4px);padding:0.1em 0.5em` })); });
                 paper.appendChild(row);
             };
             list('Missing from your resume', result.missing, 'warning');

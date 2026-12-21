@@ -24,8 +24,8 @@
         return input.replace(/_/g, ' ');
     }
     webui.loadSearchFromUrl = function () {
-        let result = { job: '', loc: '' };
-        let ps = location.pathname.split('/').filter(s => !!s);
+        const result = { job: '', loc: '' };
+        const ps = location.pathname.split('/').filter(s => !!s);
         if (ps.length < 2) return result;
         if (ps[0] !== 'search') return result;
         if (ps.length > 2) {
@@ -58,9 +58,9 @@
         setupComponent() {
             const t = this;
             t.innerHTML = content;
-            let form = t.querySelector('#searchform');
-            let alert = t.querySelector('webui-alert');
-            let data = webui.loadSearchFromUrl();
+            const form = t.querySelector('#searchform');
+            const alert = t.querySelector('webui-alert');
+            const data = webui.loadSearchFromUrl();
             if (data.job) {
                 webui.setData('session-search-job', data.job);
             }
@@ -72,8 +72,8 @@
                 ev.preventDefault();
                 const formData = new FormData(form);
                 const jsonData = Object.fromEntries(formData);
-                let job = convertForUrl(jsonData.job);
-                let loc = convertForUrl(jsonData.loc);
+                const job = convertForUrl(jsonData.job);
+                const loc = convertForUrl(jsonData.loc);
                 if (!job) {
                     alert.setValue(`Please enter what job you are looking for`);
                     return;

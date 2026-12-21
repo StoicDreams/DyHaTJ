@@ -66,7 +66,6 @@
             });
         },
         setup(action) {
-            const t = this;
             const d = window.dyhatj;
             const form = webui.create('form', { class: 'd-flex', style: 'flex-direction:column;gap:var(--padding)' });
             form.appendChild(webui.create('h3', { text: `Create your profile to ${action}` }));

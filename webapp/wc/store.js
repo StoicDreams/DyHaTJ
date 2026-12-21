@@ -27,7 +27,7 @@
         moderate: [ROLES.moderator],
     };
     function currentRoles() {
-        const role = parseInt(webui.getData('session-user-role')) || 0;
+        const role = parseInt(webui.getData('session-user-role'), 10) || 0;
         return role;
     }
     function can(feature) {
@@ -131,7 +131,7 @@
             const database = await openDb();
             const tx = database.transaction(name, 'readwrite');
             const s = tx.objectStore(name);
-            values.forEach(v => s.put(v));
+            values.forEach(v => { s.put(v); });
             return new Promise((resolve, reject) => {
                 tx.oncomplete = () => resolve();
                 tx.onerror = () => reject(tx.error);
@@ -398,7 +398,7 @@
         }
         if (body.sort === 'top') list.sort((a, b) => b.score - a.score || b.createdAt.localeCompare(a.createdAt));
         else list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-        const limit = Math.min(Math.max(parseInt(body.limit) || 50, 1), 100);
+        const limit = Math.min(Math.max(parseInt(body.limit, 10) || 50, 1), 100);
         return decoratePosts(list.slice(0, limit));
     });
     route('GET', /^posts\/([\w-]+)$/, async m => {
@@ -454,7 +454,7 @@
     route('POST', /^posts\/([\w-]+)\/vote$/, async (m, body) => {
         const profile = await requireProfile('vote');
         const post = await db.get('posts', m[1]);
-        if (!post || post.status !== 'visible') fail(404, 'This post was removed.');
+        if (post?.status !== 'visible') fail(404, 'This post was removed.');
         if (post.authorId === profile.id) fail(400, 'You can\'t vote for your own post.');
         const id = `${post.id}:${profile.id}`;
         const existing = await db.get('votes', id);
@@ -480,7 +480,7 @@
     route('POST', /^posts\/([\w-]+)\/comments$/, async (m, body) => {
         const profile = await requireProfile('comment');
         const post = await db.get('posts', m[1]);
-        if (!post || post.status !== 'visible') fail(404, 'This post was removed.');
+        if (post?.status !== 'visible') fail(404, 'This post was removed.');
         if (await postsToday(profile.id, 'comments') >= limits.commentsPerDay) fail(429, `You can leave up to ${limits.commentsPerDay} comments a day.`);
         const comment = {
             id: `c-${webui.uuid()}`, postId: post.id, authorId: profile.id, authorName: profile.displayName,
@@ -713,11 +713,11 @@
         const range = item.payMax && item.payMax !== item.payMin ? `${f(item.payMin)} to ${f(item.payMax)}` : f(item.payMin);
         return `${range} ${item.payPeriod === 'hour' ? 'an hour' : 'a year'}`;
     }
-    const nameOf = (list, id) => (list.find(i => i.id === id) || {}).name || '';
+    const nameOf = (list, id) => list.find(i => i.id === id)?.name || '';
     // Plain text with blank lines between paragraphs, built as text nodes so user content can't add HTML.
     function paragraphs(value) {
         const frag = document.createDocumentFragment();
-        `${value || ''}`.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(p => frag.appendChild(webui.create('p', { text: p })));
+        `${value || ''}`.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(p => { frag.appendChild(webui.create('p', { text: p })); });
         return frag;
     }
     // A link that leaves the site. User links are marked ugc, and paid ones sponsored, as search engines ask.
@@ -725,7 +725,7 @@
         return webui.create('a', { href, text: label, target: '_blank', rel: `${sponsored ? 'sponsored' : 'ugc'} nofollow noopener noreferrer` });
     }
     function message(ex, fallback) {
-        if (ex && ex.message) return ex.message;
+        if (ex?.message) return ex.message;
         return fallback || 'Something went wrong.';
     }
 

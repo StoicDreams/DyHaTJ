@@ -46,7 +46,7 @@
             if (token !== t._token) return;
             const frag = document.createDocumentFragment();
             if (!comments.length) frag.appendChild(webui.create('p', { text: 'No comments yet.' }));
-            comments.forEach(c => frag.appendChild(t.comment(c)));
+            comments.forEach(c => { frag.appendChild(t.comment(c)); });
             t._list.replaceChildren(frag);
             if (access !== 'ready') {
                 if (t._formState !== access) t._form.replaceChildren(webui.create('app-join', { feature: 'comment', action: 'comment' }));
@@ -56,7 +56,6 @@
             t._formState = access;
         },
         comment(c) {
-            const t = this;
             const d = window.dyhatj;
             const paper = webui.create('webui-paper', { class: 'elevation-2 pa-2 mb-2', 'data-id': c.id });
             const head = webui.create('small', { text: `${c.authorName} · ${d.timeAgo(c.createdAt)}${c.sample ? ' · sample' : ''}${c.status === 'hidden' ? ' · hidden while a moderator reviews it' : ''}`, style: 'opacity:0.8' });

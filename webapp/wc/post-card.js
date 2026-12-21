@@ -38,7 +38,7 @@
             if (item.sample) badges.push(['Sample data', 'info', 'potion']);
             if (item.stale) badges.push(['May be filled', 'warning', 'hourglass']);
             if (item.status === 'hidden') badges.push(['Hidden while a moderator reviews it', 'danger', 'eye|ban']);
-            if (isTip) badges.push([d.nameOf(d.tipCategories, item.category), 'secondary', (d.tipCategories.find(c => c.id === item.category) || {}).icon || 'lightbulb']);
+            if (isTip) badges.push([d.nameOf(d.tipCategories, item.category), 'secondary', d.tipCategories.find(c => c.id === item.category)?.icon || 'lightbulb']);
             if (badges.length) {
                 const row = webui.create('webui-flex', { gap: '2', wrap: '', class: 'mb-1', style: 'font-size:0.85em' });
                 badges.forEach(([label, theme, icon]) => {

@@ -29,7 +29,7 @@
             const d = window.dyhatj;
             const token = t._token = {};
             let access;
-            try { access = await d.access('post'); } catch (ex) { access = 'error'; }
+            try { access = await d.access('post'); } catch { access = 'error'; }
             if (token !== t._token || access === t._state) return;
             t._state = access;
             if (access !== 'ready') {

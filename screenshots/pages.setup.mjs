@@ -30,6 +30,6 @@ export async function prepare(page, route) {
     const component = { '/tracker': 'app-tracker', '/profile': 'app-profile', '/moderation': 'app-moderation' }[route];
     await expect(page.locator(`${component} [data-id]`).first()).toBeVisible();
     // The localhost preview tools are for development, not for pictures of the site.
-    await page.evaluate(() => document.querySelectorAll('[data-dev-tools]').forEach(el => el.remove()));
+    await page.evaluate(() => document.querySelectorAll('[data-dev-tools]').forEach(el => { el.remove(); }));
     await page.evaluate(() => window.scrollTo(0, 0));
 }
